@@ -1,0 +1,220 @@
+date,year,scope,state_code,holiday_name_pt,holiday_name_en,is_mandatory,source
+2016-01-01,2016,national,ALL,Confraternização mundial,New Year's Day,True,BrasilAPI
+2016-01-04,2016,state,RO,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2016-01-22,2016,state,AC,Dia do católico,Catholic Day,True,Wikipedia-Brazil-Holidays
+2016-01-23,2016,state,AC,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2016-02-08,2016,national,ALL,Carnaval,Carnival,True,BrasilAPI
+2016-02-09,2016,national,ALL,Carnaval,Carnival,True,BrasilAPI
+2016-02-09,2016,state,RJ,Carnaval,Carnival (State Holiday),True,Wikipedia-Brazil-Holidays
+2016-03-06,2016,state,PE,Revolução Pernambucana de 1817 (data magna),Pernambucan Revolution of 1817,True,Wikipedia-Brazil-Holidays
+2016-03-08,2016,state,AC,Dia Internacional da Mulher,International Women's Day,True,Wikipedia-Brazil-Holidays
+2016-03-18,2016,state,TO,Dia da autonomia,Autonomy Day,False,Wikipedia-Brazil-Holidays
+2016-03-19,2016,state,AP,Dia de São José (padroeiro),Saint Joseph's Day,True,Wikipedia-Brazil-Holidays
+2016-03-19,2016,state,CE,Dia de São José (padroeiro),Saint Joseph's Day,True,Wikipedia-Brazil-Holidays
+2016-03-19,2016,state,GO,Dia de São José,Saint Joseph's Day,False,Wikipedia-Brazil-Holidays
+2016-03-24,2016,state,MG,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2016-03-24,2016,state,MT,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2016-03-24,2016,state,PR,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2016-03-24,2016,state,RS,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2016-03-25,2016,national,ALL,Sexta-feira Santa,Good Friday,True,BrasilAPI
+2016-03-25,2016,state,CE,Abolição da escravidão no Ceará (data magna),Abolition of Slavery in Ceara,True,Wikipedia-Brazil-Holidays
+2016-03-27,2016,national,ALL,Páscoa,Easter Sunday,True,BrasilAPI
+2016-04-04,2016,state,ES,Dia de Nossa Senhora da Penha (padroeiro) (data magna),Our Lady of Penha Day,True,Wikipedia-Brazil-Holidays
+2016-04-21,2016,national,ALL,Tiradentes,Tiradentes Day,True,BrasilAPI
+2016-04-21,2016,state,DF,Fundação de Brasília (data magna),Founding of Brasilia,True,Wikipedia-Brazil-Holidays
+2016-04-21,2016,state,MG,Execução de Tiradentes (data magna),Tiradentes Execution (State Day),True,Wikipedia-Brazil-Holidays
+2016-04-23,2016,state,RJ,Dia de São Jorge,Saint George's Day,True,Wikipedia-Brazil-Holidays
+2016-05-01,2016,national,ALL,Dia do trabalho,Labor Day,True,BrasilAPI
+2016-05-15,2016,state,AP,Dia de Cabralzinho,Cabralzinho Day,True,Wikipedia-Brazil-Holidays
+2016-05-23,2016,state,ES,Dia da colonização do solo espírito-santense,Espirito Santo Colonization Day,False,Wikipedia-Brazil-Holidays
+2016-05-26,2016,national,ALL,Corpus Christi,Corpus Christi,True,BrasilAPI
+2016-05-26,2016,state,RJ,Corpus Christi,Corpus Christi (State Holiday),True,Wikipedia-Brazil-Holidays
+2016-06-15,2016,state,AC,Aniversário do estado (data magna),State Anniversary,True,Wikipedia-Brazil-Holidays
+2016-06-18,2016,state,RO,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2016-06-23,2016,state,BA,Véspera de São João,Saint John's Eve,False,Wikipedia-Brazil-Holidays
+2016-06-24,2016,state,AL,Dia de São João,Saint John's Day,True,Wikipedia-Brazil-Holidays
+2016-06-24,2016,state,BA,Dia de São João,Saint John's Day,True,Wikipedia-Brazil-Holidays
+2016-06-24,2016,state,PB,Dia de São João,Saint John's Day,False,Wikipedia-Brazil-Holidays
+2016-06-24,2016,state,PE,Dia de São João,Saint John's Day,False,Wikipedia-Brazil-Holidays
+2016-06-24,2016,state,SE,Dia de São João,Saint John's Day,False,Wikipedia-Brazil-Holidays
+2016-06-29,2016,state,AL,Dia de São Pedro,Saint Peter's Day,True,Wikipedia-Brazil-Holidays
+2016-07-02,2016,state,BA,Independência da Bahia (data magna),Bahia Independence Day,True,Wikipedia-Brazil-Holidays
+2016-07-08,2016,state,SE,Emancipação política (data magna),Political Emancipation Day,True,Wikipedia-Brazil-Holidays
+2016-07-09,2016,state,SP,Revolução Constitucionalista de 1932 (data magna),Constitutionalist Revolution of 1932,True,Wikipedia-Brazil-Holidays
+2016-07-26,2016,state,GO,Fundação da cidade de Goiás,Founding of Goias City,True,Wikipedia-Brazil-Holidays
+2016-07-28,2016,state,MA,Adesão do Maranhão à independência do Brasil (data magna),Maranhao Accession to Independence,True,Wikipedia-Brazil-Holidays
+2016-08-05,2016,state,PB,Fundação do estado / Nossa Senhora das Neves (data magna) (padroeiro),State Foundation Day,True,Wikipedia-Brazil-Holidays
+2016-08-11,2016,state,SC,Dia de Santa Catarina (data magna),Santa Catarina Day,True,Wikipedia-Brazil-Holidays
+2016-08-15,2016,state,CE,Assunção de Nossa Senhora,Assumption of Mary,False,Wikipedia-Brazil-Holidays
+2016-08-15,2016,state,PA,Adesão do Pará à independência do Brasil (data magna),Para Accession to Independence,True,Wikipedia-Brazil-Holidays
+2016-09-05,2016,state,AC,Dia da Amazônia,Amazon Day,True,Wikipedia-Brazil-Holidays
+2016-09-05,2016,state,AM,Elevação do Amazonas à categoria de província (data magna),Elevation of Amazonas to Province,True,Wikipedia-Brazil-Holidays
+2016-09-07,2016,national,ALL,Independência do Brasil,Independence Day,True,BrasilAPI
+2016-09-08,2016,state,TO,Nossa Senhora da Natividade (padroeiro),Our Lady of Nativity,True,Wikipedia-Brazil-Holidays
+2016-09-13,2016,state,AP,Criação do Território Federal (data magna),Creation of the Federal Territory,True,Wikipedia-Brazil-Holidays
+2016-09-16,2016,state,AL,Emancipação política (data magna),Political Emancipation Day,True,Wikipedia-Brazil-Holidays
+2016-09-20,2016,state,RS,Dia do Gaúcho (Data Magna),Gaucho Day (Farroupilha),True,Wikipedia-Brazil-Holidays
+2016-10-03,2016,state,RN,Mártires de Cunhaú e Uruaçu (data magna) (padroeiro),Martyrs of Cunhau and Uruacu,True,Wikipedia-Brazil-Holidays
+2016-10-05,2016,state,RR,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2016-10-05,2016,state,TO,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2016-10-10,2016,state,PA,Segunda-feira pós- Círio de Nazaré (padroeiro),Monday after Cirio de Nazare,False,Wikipedia-Brazil-Holidays
+2016-10-11,2016,state,MS,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2016-10-12,2016,national,ALL,Nossa Senhora Aparecida,Our Lady of Aparecida,True,BrasilAPI
+2016-10-19,2016,state,PI,Dia do Piauí (data magna),Piaui Day,True,Wikipedia-Brazil-Holidays
+2016-10-24,2016,state,GO,Pedra fundamental de Goiânia (data magna),Goiania Cornerstone Day,True,Wikipedia-Brazil-Holidays
+2016-11-02,2016,national,ALL,Finados,All Souls' Day,True,BrasilAPI
+2016-11-15,2016,national,ALL,Proclamação da República,Republic Proclamation Day,True,BrasilAPI
+2016-11-17,2016,state,AC,Assinatura do Tratado de Petrópolis,Treaty of Petropolis Signing,True,Wikipedia-Brazil-Holidays
+2016-11-25,2016,state,SC,Dia de Santa Catarina de Alexandria (padroeiro),Saint Catherine of Alexandria Day,True,Wikipedia-Brazil-Holidays
+2016-11-30,2016,state,AL,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2016-11-30,2016,state,DF,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2016-12-08,2016,state,AL,Imaculada Conceição,Immaculate Conception,False,Wikipedia-Brazil-Holidays
+2016-12-08,2016,state,AM,Imaculada Conceição (padroeiro),Immaculate Conception,True,Wikipedia-Brazil-Holidays
+2016-12-08,2016,state,MA,Imaculada Conceição,Immaculate Conception,False,Wikipedia-Brazil-Holidays
+2016-12-25,2016,national,ALL,Natal,Christmas Day,True,BrasilAPI
+2017-01-01,2017,national,ALL,Confraternização mundial,New Year's Day,True,BrasilAPI
+2017-01-04,2017,state,RO,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2017-01-22,2017,state,AC,Dia do católico,Catholic Day,True,Wikipedia-Brazil-Holidays
+2017-01-23,2017,state,AC,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2017-02-27,2017,national,ALL,Carnaval,Carnival,True,BrasilAPI
+2017-02-28,2017,national,ALL,Carnaval,Carnival,True,BrasilAPI
+2017-02-28,2017,state,RJ,Carnaval,Carnival (State Holiday),True,Wikipedia-Brazil-Holidays
+2017-03-06,2017,state,PE,Revolução Pernambucana de 1817 (data magna),Pernambucan Revolution of 1817,True,Wikipedia-Brazil-Holidays
+2017-03-08,2017,state,AC,Dia Internacional da Mulher,International Women's Day,True,Wikipedia-Brazil-Holidays
+2017-03-18,2017,state,TO,Dia da autonomia,Autonomy Day,False,Wikipedia-Brazil-Holidays
+2017-03-19,2017,state,AP,Dia de São José (padroeiro),Saint Joseph's Day,True,Wikipedia-Brazil-Holidays
+2017-03-19,2017,state,CE,Dia de São José (padroeiro),Saint Joseph's Day,True,Wikipedia-Brazil-Holidays
+2017-03-19,2017,state,GO,Dia de São José,Saint Joseph's Day,False,Wikipedia-Brazil-Holidays
+2017-03-25,2017,state,CE,Abolição da escravidão no Ceará (data magna),Abolition of Slavery in Ceara,True,Wikipedia-Brazil-Holidays
+2017-04-13,2017,state,MG,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2017-04-13,2017,state,MT,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2017-04-13,2017,state,PR,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2017-04-13,2017,state,RS,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2017-04-14,2017,national,ALL,Sexta-feira Santa,Good Friday,True,BrasilAPI
+2017-04-16,2017,national,ALL,Páscoa,Easter Sunday,True,BrasilAPI
+2017-04-21,2017,national,ALL,Tiradentes,Tiradentes Day,True,BrasilAPI
+2017-04-21,2017,state,DF,Fundação de Brasília (data magna),Founding of Brasilia,True,Wikipedia-Brazil-Holidays
+2017-04-21,2017,state,MG,Execução de Tiradentes (data magna),Tiradentes Execution (State Day),True,Wikipedia-Brazil-Holidays
+2017-04-23,2017,state,RJ,Dia de São Jorge,Saint George's Day,True,Wikipedia-Brazil-Holidays
+2017-04-24,2017,state,ES,Dia de Nossa Senhora da Penha (padroeiro) (data magna),Our Lady of Penha Day,True,Wikipedia-Brazil-Holidays
+2017-05-01,2017,national,ALL,Dia do trabalho,Labor Day,True,BrasilAPI
+2017-05-15,2017,state,AP,Dia de Cabralzinho,Cabralzinho Day,True,Wikipedia-Brazil-Holidays
+2017-05-23,2017,state,ES,Dia da colonização do solo espírito-santense,Espirito Santo Colonization Day,False,Wikipedia-Brazil-Holidays
+2017-06-15,2017,national,ALL,Corpus Christi,Corpus Christi,True,BrasilAPI
+2017-06-15,2017,state,AC,Aniversário do estado (data magna),State Anniversary,True,Wikipedia-Brazil-Holidays
+2017-06-15,2017,state,RJ,Corpus Christi,Corpus Christi (State Holiday),True,Wikipedia-Brazil-Holidays
+2017-06-18,2017,state,RO,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2017-06-23,2017,state,BA,Véspera de São João,Saint John's Eve,False,Wikipedia-Brazil-Holidays
+2017-06-24,2017,state,AL,Dia de São João,Saint John's Day,True,Wikipedia-Brazil-Holidays
+2017-06-24,2017,state,BA,Dia de São João,Saint John's Day,True,Wikipedia-Brazil-Holidays
+2017-06-24,2017,state,PB,Dia de São João,Saint John's Day,False,Wikipedia-Brazil-Holidays
+2017-06-24,2017,state,PE,Dia de São João,Saint John's Day,False,Wikipedia-Brazil-Holidays
+2017-06-24,2017,state,SE,Dia de São João,Saint John's Day,False,Wikipedia-Brazil-Holidays
+2017-06-29,2017,state,AL,Dia de São Pedro,Saint Peter's Day,True,Wikipedia-Brazil-Holidays
+2017-07-02,2017,state,BA,Independência da Bahia (data magna),Bahia Independence Day,True,Wikipedia-Brazil-Holidays
+2017-07-08,2017,state,SE,Emancipação política (data magna),Political Emancipation Day,True,Wikipedia-Brazil-Holidays
+2017-07-09,2017,state,SP,Revolução Constitucionalista de 1932 (data magna),Constitutionalist Revolution of 1932,True,Wikipedia-Brazil-Holidays
+2017-07-26,2017,state,GO,Fundação da cidade de Goiás,Founding of Goias City,True,Wikipedia-Brazil-Holidays
+2017-07-28,2017,state,MA,Adesão do Maranhão à independência do Brasil (data magna),Maranhao Accession to Independence,True,Wikipedia-Brazil-Holidays
+2017-08-05,2017,state,PB,Fundação do estado / Nossa Senhora das Neves (data magna) (padroeiro),State Foundation Day,True,Wikipedia-Brazil-Holidays
+2017-08-11,2017,state,SC,Dia de Santa Catarina (data magna),Santa Catarina Day,True,Wikipedia-Brazil-Holidays
+2017-08-15,2017,state,CE,Assunção de Nossa Senhora,Assumption of Mary,False,Wikipedia-Brazil-Holidays
+2017-08-15,2017,state,PA,Adesão do Pará à independência do Brasil (data magna),Para Accession to Independence,True,Wikipedia-Brazil-Holidays
+2017-09-05,2017,state,AC,Dia da Amazônia,Amazon Day,True,Wikipedia-Brazil-Holidays
+2017-09-05,2017,state,AM,Elevação do Amazonas à categoria de província (data magna),Elevation of Amazonas to Province,True,Wikipedia-Brazil-Holidays
+2017-09-07,2017,national,ALL,Independência do Brasil,Independence Day,True,BrasilAPI
+2017-09-08,2017,state,TO,Nossa Senhora da Natividade (padroeiro),Our Lady of Nativity,True,Wikipedia-Brazil-Holidays
+2017-09-13,2017,state,AP,Criação do Território Federal (data magna),Creation of the Federal Territory,True,Wikipedia-Brazil-Holidays
+2017-09-16,2017,state,AL,Emancipação política (data magna),Political Emancipation Day,True,Wikipedia-Brazil-Holidays
+2017-09-20,2017,state,RS,Dia do Gaúcho (Data Magna),Gaucho Day (Farroupilha),True,Wikipedia-Brazil-Holidays
+2017-10-03,2017,state,RN,Mártires de Cunhaú e Uruaçu (data magna) (padroeiro),Martyrs of Cunhau and Uruacu,True,Wikipedia-Brazil-Holidays
+2017-10-05,2017,state,RR,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2017-10-05,2017,state,TO,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2017-10-09,2017,state,PA,Segunda-feira pós- Círio de Nazaré (padroeiro),Monday after Cirio de Nazare,False,Wikipedia-Brazil-Holidays
+2017-10-11,2017,state,MS,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2017-10-12,2017,national,ALL,Nossa Senhora Aparecida,Our Lady of Aparecida,True,BrasilAPI
+2017-10-19,2017,state,PI,Dia do Piauí (data magna),Piaui Day,True,Wikipedia-Brazil-Holidays
+2017-10-24,2017,state,GO,Pedra fundamental de Goiânia (data magna),Goiania Cornerstone Day,True,Wikipedia-Brazil-Holidays
+2017-11-02,2017,national,ALL,Finados,All Souls' Day,True,BrasilAPI
+2017-11-15,2017,national,ALL,Proclamação da República,Republic Proclamation Day,True,BrasilAPI
+2017-11-17,2017,state,AC,Assinatura do Tratado de Petrópolis,Treaty of Petropolis Signing,True,Wikipedia-Brazil-Holidays
+2017-11-25,2017,state,SC,Dia de Santa Catarina de Alexandria (padroeiro),Saint Catherine of Alexandria Day,True,Wikipedia-Brazil-Holidays
+2017-11-30,2017,state,AL,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2017-11-30,2017,state,DF,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2017-12-08,2017,state,AL,Imaculada Conceição,Immaculate Conception,False,Wikipedia-Brazil-Holidays
+2017-12-08,2017,state,AM,Imaculada Conceição (padroeiro),Immaculate Conception,True,Wikipedia-Brazil-Holidays
+2017-12-08,2017,state,MA,Imaculada Conceição,Immaculate Conception,False,Wikipedia-Brazil-Holidays
+2017-12-25,2017,national,ALL,Natal,Christmas Day,True,BrasilAPI
+2018-01-01,2018,national,ALL,Confraternização mundial,New Year's Day,True,BrasilAPI
+2018-01-04,2018,state,RO,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2018-01-22,2018,state,AC,Dia do católico,Catholic Day,True,Wikipedia-Brazil-Holidays
+2018-01-23,2018,state,AC,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2018-02-12,2018,national,ALL,Carnaval,Carnival,True,BrasilAPI
+2018-02-13,2018,national,ALL,Carnaval,Carnival,True,BrasilAPI
+2018-02-13,2018,state,RJ,Carnaval,Carnival (State Holiday),True,Wikipedia-Brazil-Holidays
+2018-03-06,2018,state,PE,Revolução Pernambucana de 1817 (data magna),Pernambucan Revolution of 1817,True,Wikipedia-Brazil-Holidays
+2018-03-08,2018,state,AC,Dia Internacional da Mulher,International Women's Day,True,Wikipedia-Brazil-Holidays
+2018-03-18,2018,state,TO,Dia da autonomia,Autonomy Day,False,Wikipedia-Brazil-Holidays
+2018-03-19,2018,state,AP,Dia de São José (padroeiro),Saint Joseph's Day,True,Wikipedia-Brazil-Holidays
+2018-03-19,2018,state,CE,Dia de São José (padroeiro),Saint Joseph's Day,True,Wikipedia-Brazil-Holidays
+2018-03-19,2018,state,GO,Dia de São José,Saint Joseph's Day,False,Wikipedia-Brazil-Holidays
+2018-03-25,2018,state,CE,Abolição da escravidão no Ceará (data magna),Abolition of Slavery in Ceara,True,Wikipedia-Brazil-Holidays
+2018-03-29,2018,state,MG,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2018-03-29,2018,state,MT,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2018-03-29,2018,state,PR,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2018-03-29,2018,state,RS,Quinta-feira Santa,Maundy Thursday,False,Wikipedia-Brazil-Holidays
+2018-03-30,2018,national,ALL,Sexta-feira Santa,Good Friday,True,BrasilAPI
+2018-04-01,2018,national,ALL,Páscoa,Easter Sunday,True,BrasilAPI
+2018-04-09,2018,state,ES,Dia de Nossa Senhora da Penha (padroeiro) (data magna),Our Lady of Penha Day,True,Wikipedia-Brazil-Holidays
+2018-04-21,2018,national,ALL,Tiradentes,Tiradentes Day,True,BrasilAPI
+2018-04-21,2018,state,DF,Fundação de Brasília (data magna),Founding of Brasilia,True,Wikipedia-Brazil-Holidays
+2018-04-21,2018,state,MG,Execução de Tiradentes (data magna),Tiradentes Execution (State Day),True,Wikipedia-Brazil-Holidays
+2018-04-23,2018,state,RJ,Dia de São Jorge,Saint George's Day,True,Wikipedia-Brazil-Holidays
+2018-05-01,2018,national,ALL,Dia do trabalho,Labor Day,True,BrasilAPI
+2018-05-15,2018,state,AP,Dia de Cabralzinho,Cabralzinho Day,True,Wikipedia-Brazil-Holidays
+2018-05-23,2018,state,ES,Dia da colonização do solo espírito-santense,Espirito Santo Colonization Day,False,Wikipedia-Brazil-Holidays
+2018-05-31,2018,national,ALL,Corpus Christi,Corpus Christi,True,BrasilAPI
+2018-05-31,2018,state,RJ,Corpus Christi,Corpus Christi (State Holiday),True,Wikipedia-Brazil-Holidays
+2018-06-15,2018,state,AC,Aniversário do estado (data magna),State Anniversary,True,Wikipedia-Brazil-Holidays
+2018-06-18,2018,state,RO,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2018-06-23,2018,state,BA,Véspera de São João,Saint John's Eve,False,Wikipedia-Brazil-Holidays
+2018-06-24,2018,state,AL,Dia de São João,Saint John's Day,True,Wikipedia-Brazil-Holidays
+2018-06-24,2018,state,BA,Dia de São João,Saint John's Day,True,Wikipedia-Brazil-Holidays
+2018-06-24,2018,state,PB,Dia de São João,Saint John's Day,False,Wikipedia-Brazil-Holidays
+2018-06-24,2018,state,PE,Dia de São João,Saint John's Day,False,Wikipedia-Brazil-Holidays
+2018-06-24,2018,state,SE,Dia de São João,Saint John's Day,False,Wikipedia-Brazil-Holidays
+2018-06-29,2018,state,AL,Dia de São Pedro,Saint Peter's Day,True,Wikipedia-Brazil-Holidays
+2018-07-02,2018,state,BA,Independência da Bahia (data magna),Bahia Independence Day,True,Wikipedia-Brazil-Holidays
+2018-07-08,2018,state,SE,Emancipação política (data magna),Political Emancipation Day,True,Wikipedia-Brazil-Holidays
+2018-07-09,2018,state,SP,Revolução Constitucionalista de 1932 (data magna),Constitutionalist Revolution of 1932,True,Wikipedia-Brazil-Holidays
+2018-07-26,2018,state,GO,Fundação da cidade de Goiás,Founding of Goias City,True,Wikipedia-Brazil-Holidays
+2018-07-28,2018,state,MA,Adesão do Maranhão à independência do Brasil (data magna),Maranhao Accession to Independence,True,Wikipedia-Brazil-Holidays
+2018-08-05,2018,state,PB,Fundação do estado / Nossa Senhora das Neves (data magna) (padroeiro),State Foundation Day,True,Wikipedia-Brazil-Holidays
+2018-08-11,2018,state,SC,Dia de Santa Catarina (data magna),Santa Catarina Day,True,Wikipedia-Brazil-Holidays
+2018-08-15,2018,state,CE,Assunção de Nossa Senhora,Assumption of Mary,False,Wikipedia-Brazil-Holidays
+2018-08-15,2018,state,PA,Adesão do Pará à independência do Brasil (data magna),Para Accession to Independence,True,Wikipedia-Brazil-Holidays
+2018-09-05,2018,state,AC,Dia da Amazônia,Amazon Day,True,Wikipedia-Brazil-Holidays
+2018-09-05,2018,state,AM,Elevação do Amazonas à categoria de província (data magna),Elevation of Amazonas to Province,True,Wikipedia-Brazil-Holidays
+2018-09-07,2018,national,ALL,Independência do Brasil,Independence Day,True,BrasilAPI
+2018-09-08,2018,state,TO,Nossa Senhora da Natividade (padroeiro),Our Lady of Nativity,True,Wikipedia-Brazil-Holidays
+2018-09-13,2018,state,AP,Criação do Território Federal (data magna),Creation of the Federal Territory,True,Wikipedia-Brazil-Holidays
+2018-09-16,2018,state,AL,Emancipação política (data magna),Political Emancipation Day,True,Wikipedia-Brazil-Holidays
+2018-09-20,2018,state,RS,Dia do Gaúcho (Data Magna),Gaucho Day (Farroupilha),True,Wikipedia-Brazil-Holidays
+2018-10-03,2018,state,RN,Mártires de Cunhaú e Uruaçu (data magna) (padroeiro),Martyrs of Cunhau and Uruacu,True,Wikipedia-Brazil-Holidays
+2018-10-05,2018,state,RR,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2018-10-05,2018,state,TO,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2018-10-08,2018,state,PA,Segunda-feira pós- Círio de Nazaré (padroeiro),Monday after Cirio de Nazare,False,Wikipedia-Brazil-Holidays
+2018-10-11,2018,state,MS,Criação do estado (data magna),State Creation Day,True,Wikipedia-Brazil-Holidays
+2018-10-12,2018,national,ALL,Nossa Senhora Aparecida,Our Lady of Aparecida,True,BrasilAPI
+2018-10-19,2018,state,PI,Dia do Piauí (data magna),Piaui Day,True,Wikipedia-Brazil-Holidays
+2018-10-24,2018,state,GO,Pedra fundamental de Goiânia (data magna),Goiania Cornerstone Day,True,Wikipedia-Brazil-Holidays
+2018-11-02,2018,national,ALL,Finados,All Souls' Day,True,BrasilAPI
+2018-11-15,2018,national,ALL,Proclamação da República,Republic Proclamation Day,True,BrasilAPI
+2018-11-17,2018,state,AC,Assinatura do Tratado de Petrópolis,Treaty of Petropolis Signing,True,Wikipedia-Brazil-Holidays
+2018-11-25,2018,state,SC,Dia de Santa Catarina de Alexandria (padroeiro),Saint Catherine of Alexandria Day,True,Wikipedia-Brazil-Holidays
+2018-11-30,2018,state,AL,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2018-11-30,2018,state,DF,Dia do evangélico,Evangelical Day,True,Wikipedia-Brazil-Holidays
+2018-12-08,2018,state,AL,Imaculada Conceição,Immaculate Conception,False,Wikipedia-Brazil-Holidays
+2018-12-08,2018,state,AM,Imaculada Conceição (padroeiro),Immaculate Conception,True,Wikipedia-Brazil-Holidays
+2018-12-08,2018,state,MA,Imaculada Conceição,Immaculate Conception,False,Wikipedia-Brazil-Holidays
+2018-12-25,2018,national,ALL,Natal,Christmas Day,True,BrasilAPI
