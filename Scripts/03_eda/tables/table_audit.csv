@@ -1,0 +1,14 @@
+table,rows,cols,duplicate_rows,null_columns
+orders,99441,8,0,"{""approved_at"": 160, ""delivered_carrier_date"": 1783, ""delivered_customer_date"": 2965}"
+order_items,112650,7,0,{}
+order_payments,103886,5,0,{}
+order_reviews,99224,8,0,"{""review_title"": 87658, ""review_message"": 58274}"
+customers,99441,8,0,{}
+sellers,3095,7,0,{}
+products,32951,9,0,"{""product_category_name"": 610, ""product_name_length"": 610, ""product_description_length"": 610, ""product_photos_quantity"": 610, ""product_weight_g"": 2, ""product_length_cm"": 2, ""product_height_cm"": 2, ""product_width_cm"": 2}"
+product_categories,73,3,0,{}
+geolocation,19015,8,0,{}
+marketing_leads,8000,4,0,"{""origin"": 60}"
+closed_deals,842,14,0,"{""business_segment"": 1, ""lead_type"": 6, ""lead_behaviour_profile"": 177, ""has_company"": 779, ""has_gtin"": 778, ""average_stock"": 776, ""business_type"": 10, ""declared_product_catalog_size"": 773}"
+socioeconomic,81,11,0,{}
+holidays,219,8,0,{}

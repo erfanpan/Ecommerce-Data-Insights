@@ -1,0 +1,67 @@
+{
+  "order_and_quality": {
+    "total_orders": 99441,
+    "unique_customers": 96096,
+    "repeat_buyer_count": 2997,
+    "repeat_buyer_pct": 3.12,
+    "order_status_counts": {
+      "delivered": 96478,
+      "shipped": 1107,
+      "canceled": 625,
+      "unavailable": 609,
+      "invoiced": 314,
+      "processing": 301,
+      "created": 5,
+      "approved": 2
+    },
+    "delivered_orders_with_dates": 96470,
+    "late_delivery_count": 7826,
+    "late_delivery_pct": 8.11,
+    "actual_delivery_days_median": 10.22,
+    "actual_delivery_days_mean": 12.56,
+    "estimated_delivery_days_median": 23.23,
+    "anomalies": {
+      "orders_without_items": 775,
+      "orders_without_payments": 1,
+      "orders_without_reviews": 768,
+      "delivered_missing_delivery_date": 8,
+      "delivered_missing_carrier_date": 2,
+      "delivered_missing_approved_at": 14,
+      "carrier_before_approval": 1359,
+      "customer_before_carrier": 23,
+      "zero_freight_items": 383,
+      "geo_outside_brazil_zips": 11
+    }
+  },
+  "business_and_enrichment": {
+    "total_gmv_brl": 15843553.24,
+    "total_item_revenue_brl": 13591643.7,
+    "total_freight_brl": 2251909.54,
+    "avg_order_gmv_brl": 160.58,
+    "median_order_gmv_brl": 105.29,
+    "top_month": {
+      "year_month": "2017-11",
+      "order_count": 7544,
+      "gmv_brl": 1179143.77,
+      "item_price_brl": 1010271.37
+    },
+    "distance_km_median": 431.61,
+    "distance_km_mean": 596.66,
+    "distance_freight_pearson_r": 0.3898,
+    "review_mean_on_time": 4.294,
+    "review_mean_late": 2.566,
+    "dissatisfied_rate_pct": 14.69,
+    "dissatisfied_with_text_pct": 75.43,
+    "satisfied_with_text_pct": 36.68,
+    "voucher_order_count": 3766,
+    "voucher_order_avg_gmv": 131.86,
+    "non_voucher_order_avg_gmv": 161.72,
+    "mql_total": 8000,
+    "closed_deals_total": 842,
+    "funnel_conversion_pct": 10.53,
+    "funnel_sellers_with_sales": 380,
+    "state_corr_gdp_pc_vs_orders_per_100k": 0.7788,
+    "state_corr_internet_vs_orders_per_100k": 0.7508,
+    "state_corr_idhm_vs_orders_per_100k": 0.8426
+  }
+}

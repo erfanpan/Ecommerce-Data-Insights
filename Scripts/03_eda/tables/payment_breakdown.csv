@@ -1,0 +1,6 @@
+payment_type,records,total_value
+not_defined,3,0.0
+debit_card,1529,217989.79
+voucher,5775,379436.87
+bank_slip,19784,2869361.27
+credit_card,76795,12542084.21
