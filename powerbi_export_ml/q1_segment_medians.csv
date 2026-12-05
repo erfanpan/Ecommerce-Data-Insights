@@ -1,0 +1,6 @@
+﻿seg,share_of_customers,monetary_gmv_brl,total_items,avg_weight_g,avg_distance_km,freight_share_of_gmv,avg_max_installments,same_state_order_share,credit_card_order_share,bank_slip_order_share,voucher_order_share
+0,0.236,85.52,1.0,625.0,81.31,0.15,2.0,1.0,1.0,0.0,0.0
+1,0.245,70.98,1.0,400.0,629.76,0.28,1.0,0.0,1.0,0.0,0.0
+2,0.202,97.21,1.0,700.0,453.81,0.2,1.0,0.0,0.0,1.0,0.0
+3,0.038,91.29,1.0,700.0,434.04,0.21,1.0,0.0,1.0,0.0,1.0
+4,0.279,206.86,1.0,1975.0,574.9,0.13,5.0,0.0,1.0,0.0,0.0

@@ -1,0 +1,5 @@
+﻿model,PR_AUC,precision,recall,F1
+B0 constant,0.253,,,
+B1 keyword rule,0.496,0.732,0.507,0.599
+B2 tfidf+NB (thr 0.5),0.83,0.685,0.933,0.79
+MODEL tfidf+LR,0.883,0.783,0.89,0.833

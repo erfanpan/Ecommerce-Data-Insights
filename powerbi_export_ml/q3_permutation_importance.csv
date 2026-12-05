@@ -1,0 +1,13 @@
+﻿feature,importance
+estimated_lead_days,0.07077884907603187
+purchase_month,0.04841988208601938
+customer_state_code,0.039244046085810086
+cust_state_gdp_per_capita_brl,0.033223206533931814
+mean_distance_km,0.033085036927494885
+customer_region,0.015933253906416277
+freight_value_brl,0.01444012869992411
+max_distance_km,0.00911361156296896
+seller_state_code,0.008710273054763818
+is_same_state,0.005874675810889829
+expected_window_total_holidays,0.005585887032097364
+item_count,0.0027514722297603544

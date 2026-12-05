@@ -1,0 +1,4 @@
+﻿feature_set,val_PR_AUC,test_PR_AUC,test_lift,test_recall
+all features,0.28,0.083,1.455,0.083
+no purchase_month,0.25,0.083,1.634,0.245
+"no month, no state macro",0.239,0.094,1.967,0.327

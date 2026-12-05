@@ -1,0 +1,4 @@
+﻿model,PR_AUC,ROC_AUC
+B0 constant,0.255,0.5
+B1 keyword rule,0.496,0.72
+B2 tfidf+NB,0.833,0.941

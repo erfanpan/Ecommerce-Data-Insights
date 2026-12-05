@@ -1,0 +1,11 @@
+﻿family,params,val_PR_AUC
+HGB,"lr=0.1, iters=100, leaves=15",0.2798347038154448
+HGB,"lr=0.1, iters=300, leaves=15",0.2774448726147497
+HGB,"lr=0.05, iters=300, leaves=31",0.2765702561859844
+HGB,"lr=0.1, iters=200, leaves=63",0.2711138124297012
+LR,"C=0.1, class_weight=None",0.2313935046004359
+LR,"C=1, class_weight=None",0.2299608441073464
+LR,"C=0.1, class_weight=balanced",0.22775255176836162
+LR,"C=10, class_weight=None",0.22706750137242876
+LR,"C=10, class_weight=balanced",0.22660071323591635
+LR,"C=1, class_weight=balanced",0.22648528553035946
