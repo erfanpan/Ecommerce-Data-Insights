@@ -1,0 +1,8 @@
+Olist Brazil — Executive Power BI Dashboard & Project Repository Links
+======================================================================
+
+1. Power BI Desktop Dashboard File (main.pbix — 6-Page Executive Dashboard):
+   https://drive.google.com/file/d/1NWgeX2mf5Rosp-VfPUpgeXle_F6xl8Gb/view
+
+2. Complete GitHub Repository (Code, Notebooks, Power Query M, DAX/TMDL, Theme & Reports):
+   https://github.com/erfanpan/Ecommerce-Data-Insights

@@ -265,7 +265,7 @@ Implemented in `ml.ipynb` and exported to `PowerBI/ml_tables/`:
 ---
 
 ### Phase 7 — 6-Page Executive Power BI Dashboard & Star Schema
-**File:** [`PowerBI/main.pbix`](PowerBI/main.pbix) | **Theme:** [`olist_executive_theme.json`](PowerBI/olist_executive_theme.json) | **DAX:** [`all_measures.tmdl`](PowerBI/all_measures.tmdl)
+**File:** [`PowerBI/main.pbix`](PowerBI/main.pbix) ([Direct Download via Google Drive](https://drive.google.com/file/d/1NWgeX2mf5Rosp-VfPUpgeXle_F6xl8Gb/view)) | **Theme:** [`olist_executive_theme.json`](PowerBI/olist_executive_theme.json) | **DAX:** [`all_measures.tmdl`](PowerBI/all_measures.tmdl) | **Links:** [`download_links.txt`](PowerBI/download_links.txt)
 
 Built 100% with **native Power BI visuals** (zero background-image hacks), **Power Query M** ingestion (`powerquery_from_db/` supporting both `MySQL` and `CleanedCSV` modes via `pSourceMode`), **16 verified Star Schema relationships**, and **54 formatted DAX measures** organized in 7 display folders:
 
@@ -333,7 +333,7 @@ python Scripts/04_feature_engineering/build_task_datasets.py
 python Scripts/05_statistical_supplement/compute_effect_sizes_ci.py
 
 # 6. Open the 6-page Executive Dashboard in Power BI Desktop
-# -> PowerBI/main.pbix
+# -> PowerBI/main.pbix (or download from Google Drive: https://drive.google.com/file/d/1NWgeX2mf5Rosp-VfPUpgeXle_F6xl8Gb/view)
 ```
 
 ---

@@ -243,7 +243,7 @@ Ecommerce-Data-Insights/
 ---
 
 ### فاز ۷ — داشبورد مدیریتی ۶ صفحه‌ای Power BI و مدل ستاره‌ای
-- **فایل داشبورد:** [`PowerBI/main.pbix`](PowerBI/main.pbix) | **تم اختصاصی:** [`olist_executive_theme.json`](PowerBI/olist_executive_theme.json) | **مژرهای DAX:** [`all_measures.tmdl`](PowerBI/all_measures.tmdl)
+- **فایل داشبورد:** [`PowerBI/main.pbix`](PowerBI/main.pbix) ([دانلود مستقیم از Google Drive](https://drive.google.com/file/d/1NWgeX2mf5Rosp-VfPUpgeXle_F6xl8Gb/view)) | **تم اختصاصی:** [`olist_executive_theme.json`](PowerBI/olist_executive_theme.json) | **مژرهای DAX:** [`all_measures.tmdl`](PowerBI/all_measures.tmdl) | **فایل لینک‌ها:** [`download_links.txt`](PowerBI/download_links.txt)
 - طراحی ۱۰۰٪ نیتیو در Power BI Desktop با **Power Query M** (اتصال به MySQL و CSV)، **۱۶ رابطه Star Schema (Fact/Dimension)** و **۵۴ مژر فرمت‌شده DAX** در ۷ پوشه:
   1. **`01 | Executive Summary`:** وضعیت کلان، شوک داده پس از آگوست ۲۰۱۸، ترکیب پرداخت و ۱۰ دسته برتر انگلیسی.
   2. **`02 | Logistics & Delays`:** نوسان ماهانه تأخیر، توزیع امتیاز به‌موقع در برابر با تأخیر (`-1.73★`)، ایالت‌های پرریسک و پرهزینه.
@@ -309,7 +309,7 @@ python Scripts/04_feature_engineering/build_task_datasets.py
 python Scripts/05_statistical_supplement/compute_effect_sizes_ci.py
 
 # گام ۶: باز کردن داشبورد ۶ صفحه‌ای مدیریتی در Power BI Desktop
-# PowerBI/main.pbix
+# PowerBI/main.pbix (یا دانلود مستقیم از گوگل درایو: https://drive.google.com/file/d/1NWgeX2mf5Rosp-VfPUpgeXle_F6xl8Gb/view)
 ```
 
 <div dir="rtl">
