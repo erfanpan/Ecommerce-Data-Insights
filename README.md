@@ -92,7 +92,8 @@ Ecommerce-Data-Insights/
 ├── README.fa.md                               # Full Persian documentation (RTL)
 │
 ├── DataBase/
-│   ├── olist_db.7z                            # MySQL 8.0 database dump (olist_db)
+│   ├── Olist.ipynb                            # MySQL 8.0 database construction & integrity checks
+│   ├── olist_db.7z                            # Compressed MySQL 8.0 database dump (olist_db)
 │   └── diagram olist_db.png                   # Entity-Relationship Diagram (ERD)
 │
 ├── raw_data/
@@ -139,7 +140,14 @@ Ecommerce-Data-Insights/
 │       ├── stats_hypothesis_summary.csv       # Consolidated H1–H6 summary table
 │       └── effect_sizes_ci_report.md          # Consultant-grade statistical interpretation
 │
-├── Notebooks/                                 # Jupyter notebooks (DB creation, Stats H1–H6, ML Q1–Q3)
+├── statistical_analysis.ipynb                 # Formal hypothesis testing notebook (H1–H6)
+├── Statistical chart/                         # Diagnostic plots from statistical hypothesis tests
+├── ml.ipynb                                   # Machine Learning notebook (Q1 K-Means, Q2 NLP, Q3 Delay Risk)
+├── ml_charts/                                 # 10 ML diagnostic & evaluation charts (PR-AUC, calibration, PCA)
+├── powerbi_export_ml/                         # 30 exported ML evaluation tables powering Power BI
+│
+├── Notebooks/                                 # Unified Master Notebook + stage notebook guide
+│   ├── Olist_Complete_End_to_End_Pipeline.ipynb   # All scripts & notebooks merged in execution order (246 cells)
 │   └── README.md
 │
 ├── PowerBI/
@@ -151,7 +159,7 @@ Ecommerce-Data-Insights/
 │   ├── powerquery_scripts/                    # Raw-file Power Query M transformation scripts
 │   ├── ml_tables/                             # 30 exported ML summary tables powering Pages 5 & 6
 │   ├── tables_ready/                          # Segment profiles, hypothesis summary & executive action roadmap
-│   ├── mockups/                               # 6 high-resolution blueprint mockups (Pages 1–6)
+│   ├── mockups/                               # Live screenshots of all 6 final Power BI dashboard pages
 │   ├── dashboard_blueprint.md                 # Visual-by-visual specification
 │   ├── powerbi_powerquery_cleaning_guide.md   # Star Schema & Power Query documentation
 │   └── POWERBI_STEP_BY_STEP_GUIDE.md          # Full implementation playbook
@@ -270,12 +278,17 @@ Built 100% with **native Power BI visuals** (zero background-image hacks), **Pow
 | **05 \| Customer & NLP AI** | ML Q1 (K-Means) & ML Q2 (NLP) | 5 Behavioral Segment Profiles, Diverging Z-Score Matrix Heatmap, Risk-Decile Ticket Triage Combo Chart (`90.8%` Top-30% recall), Top 12 Predictive Portuguese Terms |
 | **06 \| Delay Risk & Action Plan** | ML Q3 (Temporal) & 2019 Roadmap | Leaky Random (`0.335`) vs Honest Temporal (`0.083`) Split, HGB Permutation Importance, May–Aug 2018 Drift Chart, Full Executive Action Plan Table (Finding → Recommendation → Owner → Guardrail) |
 
+#### Live Power BI Desktop Dashboard Screenshots (All 6 Pages)
+
 <div align="center">
-  <img src="PowerBI/mockups/page_01_executive_summary.png" alt="Page 1 Executive Summary" width="48%"/>
-  <img src="PowerBI/mockups/page_02_logistics_delays.png" alt="Page 2 Logistics & Delays" width="48%"/>
+  <img src="PowerBI/mockups/page_01_executive_summary.png" alt="Page 1 — Executive Summary" width="49%"/>
+  <img src="PowerBI/mockups/page_02_logistics_delays.png" alt="Page 2 — Logistics & Delays" width="49%"/>
   <br/>
-  <img src="PowerBI/mockups/page_05_customer_nlp_ai.png" alt="Page 5 Customer & NLP AI" width="48%"/>
-  <img src="PowerBI/mockups/page_06_delay_risk_action_plan.png" alt="Page 6 Delay Risk & Action Plan" width="48%"/>
+  <img src="PowerBI/mockups/page_03_commercial_macro.png" alt="Page 3 — Commercial & Macro" width="49%"/>
+  <img src="PowerBI/mockups/page_04_seller_funnel.png" alt="Page 4 — Seller Funnel" width="49%"/>
+  <br/>
+  <img src="PowerBI/mockups/page_05_customer_nlp_ai.png" alt="Page 5 — Customer & NLP AI" width="49%"/>
+  <img src="PowerBI/mockups/page_06_delay_risk_action_plan.png" alt="Page 6 — Delay Risk & Action Plan" width="49%"/>
 </div>
 
 ---
@@ -301,6 +314,8 @@ Built 100% with **native Power BI visuals** (zero background-image hacks), **Pow
 - **Power BI Desktop** (2025/2026 release recommended for `Card (new)` and `TMDL View`)
 
 ### Step-by-Step Execution
+> **One-File Option:** To inspect or run the entire end-to-end codebase (Phases 1–8, `246` cells with preserved outputs) in one place, open [`Notebooks/Olist_Complete_End_to_End_Pipeline.ipynb`](Notebooks/Olist_Complete_End_to_End_Pipeline.ipynb).
+
 ```bash
 # 1. Localize raw/cleaned Portuguese tables into standardized English (localized/)
 python Scripts/01_localization/translate_and_localize.py

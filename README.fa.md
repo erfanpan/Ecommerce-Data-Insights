@@ -94,7 +94,8 @@ Ecommerce-Data-Insights/
 ├── README.fa.md                               # مستندات کامل فارسی (همین فایل)
 │
 ├── DataBase/
-│   ├── olist_db.7z                            # فایل دامپ دیتابیس MySQL 8.0 (olist_db)
+│   ├── Olist.ipynb                            # نوت‌بوک ساخت دیتابیس MySQL 8.0 و بررسی یکپارچگی
+│   ├── olist_db.7z                            # فایل فشرده دامپ دیتابیس MySQL 8.0 (olist_db)
 │   └── diagram olist_db.png                   # نمودار روابط موجودیت‌ها (ERD)
 │
 ├── raw_data/
@@ -121,7 +122,15 @@ Ecommerce-Data-Insights/
 │   ├── 04_feature_engineering/                # اسکریپت و گزارش ساخت دیتاست‌های بدون نشت داده
 │   └── 05_statistical_supplement/             # اسکریپت، گزارش و جدول اندازه اثر + Bootstrap CI 95%
 │
-├── Notebooks/                                 # نوت‌بوک‌های دیتابیس، تحلیل آماری و یادگیری ماشین (Q1–Q3)
+├── statistical_analysis.ipynb                 # نوت‌بوک کامل آزمون فرض‌های آماری (H1–H6)
+├── Statistical chart/                         # نمودارهای تشخیصی آزمون‌های آماری
+├── ml.ipynb                                   # نوت‌بوک یادگیری ماشین (Q1 خوشه‌بندی، Q2 NLP، Q3 پیش‌بینی تأخیر)
+├── ml_charts/                                 # ۱۰ نمودار ارزیابی مدل‌های ML (PR-AUC، کالیبراسیون، PCA)
+├── powerbi_export_ml/                         # ۳۰ جدول خلاصه خروجی ML برای داشبورد
+│
+├── Notebooks/                                 # نوت‌بوک جامع یکپارچه (کل پروژه در یک فایل)
+│   ├── Olist_Complete_End_to_End_Pipeline.ipynb   # ترکیب کامل تمام اسکریپت‌ها و نوت‌بوک‌ها (۲۴۶ سلول)
+│   └── README.md
 │
 ├── PowerBI/
 │   ├── main.pbix                              # فایل نهایی داشبورد ۶ صفحه‌ای Power BI Desktop
@@ -132,7 +141,7 @@ Ecommerce-Data-Insights/
 │   ├── powerquery_scripts/                    # اسکریپت‌های Power Query M از داده خام
 │   ├── ml_tables/                             # ۳۰ جدول خروجی مدل‌های ML برای صفحات ۵ و ۶
 │   ├── tables_ready/                          # جدول سگمنت‌ها، خلاصه فرضیه‌ها و نقشه راه اجرایی
-│   ├── mockups/                               # ۶ تصویر موکاپ طراحی صفحات داشبورد
+│   ├── mockups/                               # اسکرین‌شات‌های واقعی هر ۶ صفحه داشبورد نهایی Power BI
 │   ├── dashboard_blueprint.md                 # سند معماری و مشخصات کامل ویژوال‌ها
 │   ├── powerbi_powerquery_cleaning_guide.md   # راهنمای Star Schema و پاک‌سازی Power Query
 │   └── POWERBI_STEP_BY_STEP_GUIDE.md          # راهنمای گام‌به‌گام ساخت داشبورد
@@ -243,12 +252,17 @@ Ecommerce-Data-Insights/
   5. **`05 | Customer & NLP AI`:** جدول ۵ سگمنت، هیت‌مپ اثرانگشت Z-Score، اولویت‌بندی صف پشتیبانی و ۱۲ واژه پرتغالی اثرگذار.
   6. **`06 | Delay Risk & Action Plan`:** مقایسه صادقانه Random در برابر Temporal، اهمیت ویژگی‌ها، Drift ماهانه و جدول کامل نقشه راه اجرایی ۲۰۱۹.
 
+#### تصاویر واقعی داشبورد نهایی Power BI Desktop (هر ۶ صفحه)
+
 <div align="center">
-  <img src="PowerBI/mockups/page_01_executive_summary.png" alt="صفحه ۱ داشبورد" width="48%"/>
-  <img src="PowerBI/mockups/page_02_logistics_delays.png" alt="صفحه ۲ داشبورد" width="48%"/>
+  <img src="PowerBI/mockups/page_01_executive_summary.png" alt="صفحه ۱ — خلاصه مدیریتی" width="49%"/>
+  <img src="PowerBI/mockups/page_02_logistics_delays.png" alt="صفحه ۲ — لجستیک و تأخیرها" width="49%"/>
   <br/>
-  <img src="PowerBI/mockups/page_05_customer_nlp_ai.png" alt="صفحه ۵ داشبورد" width="48%"/>
-  <img src="PowerBI/mockups/page_06_delay_risk_action_plan.png" alt="صفحه ۶ داشبورد" width="48%"/>
+  <img src="PowerBI/mockups/page_03_commercial_macro.png" alt="صفحه ۳ — تجاری و کلان IBGE" width="49%"/>
+  <img src="PowerBI/mockups/page_04_seller_funnel.png" alt="صفحه ۴ — قیف فروشندگان" width="49%"/>
+  <br/>
+  <img src="PowerBI/mockups/page_05_customer_nlp_ai.png" alt="صفحه ۵ — سگمنت مشتریان و NLP" width="49%"/>
+  <img src="PowerBI/mockups/page_06_delay_risk_action_plan.png" alt="صفحه ۶ — پیش‌بینی تأخیر و نقشه راه" width="49%"/>
 </div>
 
 ---
@@ -274,6 +288,7 @@ Ecommerce-Data-Insights/
 - **Power BI Desktop** (نسخه‌های ۲۰۲۵/۲۰۲۶ جهت پشتیبانی کامل از `Card (new)` و `TMDL View`)
 
 ### اجرای گام‌به‌گام پایپ‌لاین
+> **نوت‌بوک یکپارچه (همه در یک فایل):** برای مطالعه یا اجرای یکجای تمام کدهای پروژه از فاز ۱ تا ۸ (`246` سلول همراه با تمام خروجی‌ها و نمودارها)، فایل [`Notebooks/Olist_Complete_End_to_End_Pipeline.ipynb`](Notebooks/Olist_Complete_End_to_End_Pipeline.ipynb) را باز کنید.
 
 </div>
 
