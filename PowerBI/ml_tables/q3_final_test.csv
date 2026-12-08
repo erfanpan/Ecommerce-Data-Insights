@@ -1,0 +1,5 @@
+﻿model,PR_AUC,ROC_AUC,flagged_%,precision,recall,lift
+B0 constant,0.053,0.5,,,,
+B1 km/day rule,0.07,0.477,13.057,0.079,0.196,1.5
+LR,0.083,0.659,20.962,0.082,0.323,1.542
+HGB,0.083,0.667,5.723,0.077,0.083,1.455

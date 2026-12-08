@@ -1,0 +1,4 @@
+﻿model,silhouette,davies_bouldin
+random,-0.007,113.579
+rule (tier x card),0.08,2.911
+k-means k=5,0.244,1.261

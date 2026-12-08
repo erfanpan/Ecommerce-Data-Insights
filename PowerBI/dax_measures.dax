@@ -1,0 +1,311 @@
+// ============================================================================
+// Olist Executive Dashboard - Core DAX Measures Library
+// Create an empty table named "_Measures" in Power BI and add these measures.
+// Assumes Star Schema tables from powerbi_powerquery_cleaning_guide.md:
+//   Fact_Orders, Fact_Order_Items, Fact_Order_Payments, Dim_Order_Reviews,
+//   Dim_Customers, Dim_Sellers, Dim_Products, Dim_Date,
+//   Dim_Marketing_Leads, Fact_Closed_Deals, Dim_State_SocioEconomic
+// ============================================================================
+
+// --- 1. EXECUTIVE & REVENUE METRICS ---
+
+Total Orders =
+DISTINCTCOUNT(Fact_Orders[order_id])
+
+Delivered Orders =
+CALCULATE(
+    [Total Orders],
+    Fact_Orders[order_status] = "delivered"
+)
+
+Canceled or Unavailable Orders =
+CALCULATE(
+    [Total Orders],
+    Fact_Orders[order_status] IN {"canceled", "unavailable"}
+)
+
+Cancellation Rate (%) =
+DIVIDE([Canceled or Unavailable Orders], [Total Orders], 0)
+
+Item Revenue (BRL) =
+SUM(Fact_Order_Items[price])
+
+Total Freight (BRL) =
+SUM(Fact_Order_Items[freight_value])
+
+Total GMV (BRL) =
+[Item Revenue (BRL)] + [Total Freight (BRL)]
+
+Avg Order Value (BRL) =
+DIVIDE([Total GMV (BRL)], DISTINCTCOUNT(Fact_Order_Items[order_id]), 0)
+
+Freight Share of GMV (%) =
+DIVIDE([Total Freight (BRL)], [Total GMV (BRL)], 0)
+
+Unique Customers =
+DISTINCTCOUNT(Dim_Customers[customer_unique_id])
+
+Repeat Buyers =
+VAR CustomerOrderCounts =
+    SUMMARIZE(
+        Dim_Customers,
+        Dim_Customers[customer_unique_id],
+        "OrdCnt", DISTINCTCOUNT(Fact_Orders[order_id])
+    )
+RETURN
+COUNTROWS(FILTER(CustomerOrderCounts, [OrdCnt] > 1))
+
+Repeat Buyer Rate (%) =
+DIVIDE([Repeat Buyers], [Unique Customers], 0)
+
+MoM GMV Growth (%) =
+VAR CurrentGMV = [Total GMV (BRL)]
+VAR PrevMonthGMV =
+    CALCULATE(
+        [Total GMV (BRL)],
+        DATEADD(Dim_Date[Date], -1, MONTH)
+    )
+RETURN
+DIVIDE(CurrentGMV - PrevMonthGMV, PrevMonthGMV)
+
+
+// --- 2. COMMERCIAL, PAYMENTS & VOUCHER METRICS (Stats Q1) ---
+
+Total Payment Value (BRL) =
+SUM(Fact_Order_Payments[payment_value])
+
+Voucher Payment (BRL) =
+CALCULATE(
+    [Total Payment Value (BRL)],
+    Fact_Order_Payments[payment_type] = "voucher"
+)
+
+Net Non-Voucher Payment (BRL) =
+CALCULATE(
+    [Total Payment Value (BRL)],
+    Fact_Order_Payments[payment_type] <> "voucher"
+)
+
+Voucher Orders =
+CALCULATE(
+    DISTINCTCOUNT(Fact_Order_Payments[order_id]),
+    Fact_Order_Payments[payment_type] = "voucher"
+)
+
+Voucher Order Share (%) =
+DIVIDE([Voucher Orders], [Total Orders], 0)
+
+Avg GMV - Voucher Orders (BRL) =
+VAR VoucherOrderIds =
+    CALCULATETABLE(
+        VALUES(Fact_Order_Payments[order_id]),
+        Fact_Order_Payments[payment_type] = "voucher"
+    )
+RETURN
+CALCULATE([Avg Order Value (BRL)], KEEPFILTERS(VoucherOrderIds))
+
+Avg GMV - Non-Voucher Orders (BRL) =
+VAR VoucherOrderIds =
+    CALCULATETABLE(
+        VALUES(Fact_Order_Payments[order_id]),
+        Fact_Order_Payments[payment_type] = "voucher"
+    )
+VAR NonVoucherOrderIds =
+    EXCEPT(VALUES(Fact_Order_Items[order_id]), VoucherOrderIds)
+RETURN
+CALCULATE([Avg Order Value (BRL)], KEEPFILTERS(NonVoucherOrderIds))
+
+Avg Installments (Credit Card) =
+CALCULATE(
+    AVERAGE(Fact_Order_Payments[installments]),
+    Fact_Order_Payments[payment_type] = "credit_card"
+)
+
+
+// --- 3. OPERATIONS, LOGISTICS & SLA METRICS (Stats Q2, Q3, Q4) ---
+
+Delivered With Valid Dates =
+CALCULATE(
+    [Total Orders],
+    Fact_Orders[order_status] = "delivered",
+    NOT(ISBLANK(Fact_Orders[delivered_customer_date])),
+    NOT(ISBLANK(Fact_Orders[estimated_delivery_date]))
+)
+
+Late Deliveries =
+CALCULATE(
+    [Delivered With Valid Dates],
+    Fact_Orders[is_late] = TRUE()
+)
+
+Late Delivery Rate (%) =
+DIVIDE([Late Deliveries], [Delivered With Valid Dates], 0)
+
+On-Time Delivery Rate (%) =
+1 - [Late Delivery Rate (%)]
+
+Avg Actual Delivery Days =
+CALCULATE(
+    AVERAGE(Fact_Orders[actual_delivery_days]),
+    Fact_Orders[order_status] = "delivered"
+)
+
+Median Actual Delivery Days =
+CALCULATE(
+    MEDIAN(Fact_Orders[actual_delivery_days]),
+    Fact_Orders[order_status] = "delivered"
+)
+
+Avg Estimated Lead Days =
+CALCULATE(
+    AVERAGE(Fact_Orders[estimated_lead_days]),
+    Fact_Orders[order_status] = "delivered"
+)
+
+Avg Delay Days (Late Orders Only) =
+CALCULATE(
+    AVERAGE(Fact_Orders[delay_days]),
+    Fact_Orders[order_status] = "delivered",
+    Fact_Orders[is_late] = TRUE()
+)
+
+Avg Seller Dispatch Days =
+CALCULATE(
+    AVERAGE(Fact_Orders[seller_dispatch_days]),
+    Fact_Orders[seller_dispatch_days] >= 0
+)
+
+Avg Carrier Transit Days =
+CALCULATE(
+    AVERAGE(Fact_Orders[carrier_transit_days]),
+    Fact_Orders[carrier_transit_days] >= 0
+)
+
+Avg Freight per Item (BRL) =
+AVERAGE(Fact_Order_Items[freight_value])
+
+
+// --- 4. CUSTOMER EXPERIENCE & DISSATISFACTION METRICS (Stats Q3 & ML Q2) ---
+
+Total Reviews =
+IF(
+    ISFILTERED(Dim_Sellers) || ISFILTERED(Dim_Products),
+    CALCULATE(
+        COUNTROWS(Dim_Order_Reviews),
+        CROSSFILTER(Fact_Order_Items[order_id], Fact_Orders[order_id], Both)
+    ),
+    COUNTROWS(Dim_Order_Reviews)
+)
+
+Avg Review Score =
+IF(
+    ISFILTERED(Dim_Sellers) || ISFILTERED(Dim_Products),
+    CALCULATE(
+        AVERAGE(Dim_Order_Reviews[review_score]),
+        CROSSFILTER(Fact_Order_Items[order_id], Fact_Orders[order_id], Both)
+    ),
+    AVERAGE(Dim_Order_Reviews[review_score])
+)
+
+Dissatisfied Reviews =
+CALCULATE(
+    [Total Reviews],
+    Dim_Order_Reviews[review_score] <= 2
+)
+
+Dissatisfaction Rate (%) =
+DIVIDE([Dissatisfied Reviews], [Total Reviews], 0)
+
+Avg Review Score (On-Time) =
+CALCULATE(
+    [Avg Review Score],
+    Fact_Orders[order_status] = "delivered",
+    Fact_Orders[is_late] = FALSE()
+)
+
+Avg Review Score (Late) =
+CALCULATE(
+    [Avg Review Score],
+    Fact_Orders[order_status] = "delivered",
+    Fact_Orders[is_late] = TRUE()
+)
+
+Review Score Drop on Late Delivery =
+[Avg Review Score (Late)] - [Avg Review Score (On-Time)]
+
+Reviews With Written Text (%) =
+DIVIDE(
+    CALCULATE([Total Reviews], Dim_Order_Reviews[has_review_text] = TRUE()),
+    [Total Reviews],
+    0
+)
+
+
+// --- 5. SELLER ACQUISITION & MARKETING FUNNEL METRICS (Stats Q5) ---
+
+Total MQLs =
+DISTINCTCOUNT(Dim_Marketing_Leads[mql_id])
+
+Closed Deals =
+DISTINCTCOUNT(Fact_Closed_Deals[mql_id])
+
+Funnel Conversion Rate (%) =
+DIVIDE([Closed Deals], [Total MQLs], 0)
+
+Active Funnel Sellers =
+CALCULATE(
+    DISTINCTCOUNT(Fact_Order_Items[seller_id]),
+    Dim_Sellers[is_funnel_acquired_seller] = TRUE()
+)
+
+Dissatisfaction Rate - Funnel Sellers (%) =
+CALCULATE(
+    [Dissatisfaction Rate (%)],
+    Dim_Sellers[is_funnel_acquired_seller] = TRUE()
+)
+
+Dissatisfaction Rate - Other Sellers (%) =
+CALCULATE(
+    [Dissatisfaction Rate (%)],
+    Dim_Sellers[is_funnel_acquired_seller] = FALSE()
+)
+
+
+// --- 6. SOCIO-ECONOMIC ENRICHMENT METRICS (IBGE & Atlas Brasil) ---
+
+State Population (Selected Year) =
+SUM(Dim_State_SocioEconomic[population])
+
+Orders per 100k Residents =
+DIVIDE([Total Orders] * 100000, [State Population (Selected Year)], 0)
+
+GMV per Capita (BRL) =
+DIVIDE([Total GMV (BRL)], [State Population (Selected Year)], 0)
+
+Avg State GDP per Capita (BRL) =
+AVERAGE(Dim_State_SocioEconomic[gdp_per_capita_brl])
+
+Avg State Internet Usage (%) =
+AVERAGE(Dim_State_SocioEconomic[internet_usage_pct])
+
+Avg State IDHM (2010) =
+AVERAGE(Dim_State_SocioEconomic[idhm_2010])
+
+
+// --- 7. CONDITIONAL FORMATTING HELPERS ---
+
+Late Rate Status Color =
+SWITCH(
+    TRUE(),
+    [Late Delivery Rate (%)] >= 0.12, "#E85D75",
+    [Late Delivery Rate (%)] >= 0.08, "#F59E0B",
+    "#00A88F"
+)
+
+Dissatisfaction Status Color =
+SWITCH(
+    TRUE(),
+    [Dissatisfaction Rate (%)] >= 0.16, "#E85D75",
+    [Dissatisfaction Rate (%)] >= 0.12, "#F59E0B",
+    "#00A88F"
+)

@@ -1,0 +1,24 @@
+// Query Name: Ref_Brazil_States
+// Note: Right-click this query in Power Query and UNCHECK "Enable Load" (helper lookup table).
+let
+    Source = #table(
+        {"state_code", "state_name", "region"},
+        {
+            {"AC","Acre","North"}, {"AL","Alagoas","Northeast"}, {"AP","Amapa","North"},
+            {"AM","Amazonas","North"}, {"BA","Bahia","Northeast"}, {"CE","Ceara","Northeast"},
+            {"DF","Federal District","Central-West"}, {"ES","Espirito Santo","Southeast"},
+            {"GO","Goias","Central-West"}, {"MA","Maranhao","Northeast"},
+            {"MT","Mato Grosso","Central-West"}, {"MS","Mato Grosso do Sul","Central-West"},
+            {"MG","Minas Gerais","Southeast"}, {"PA","Para","North"},
+            {"PB","Paraiba","Northeast"}, {"PR","Parana","South"},
+            {"PE","Pernambuco","Northeast"}, {"PI","Piaui","Northeast"},
+            {"RJ","Rio de Janeiro","Southeast"}, {"RN","Rio Grande do Norte","Northeast"},
+            {"RS","Rio Grande do Sul","South"}, {"RO","Rondonia","North"},
+            {"RR","Roraima","North"}, {"SC","Santa Catarina","South"},
+            {"SP","Sao Paulo","Southeast"}, {"SE","Sergipe","Northeast"},
+            {"TO","Tocantins","North"}
+        }
+    ),
+    Typed = Table.TransformColumnTypes(Source, {{"state_code", type text}, {"state_name", type text}, {"region", type text}})
+in
+    Typed

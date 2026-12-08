@@ -1,0 +1,6 @@
+seg,segment_name,short_label,share_pct,median_gmv_brl,median_distance_km,freight_share_pct,median_installments,avg_review_score,dissatisfaction_rate_pct,repeat_buyer_pct,recommended_strategy
+0,Local Southeast Card Shoppers,Local SE Card,23.6,85.52,81.31,15.0,2,4.265,10.6,2.1,Target with second-purchase retention campaigns; highest satisfaction base
+1,Long-Distance Small-Basket Card,Far Small Basket,24.5,70.98,629.76,28.0,1,4.092,14.0,1.2,Offer bundle thresholds or recruit regional sellers to lower 28% freight burden
+2,Bank Slip (Boleto) Payers,Bank Slip Payers,20.2,97.21,453.81,20.0,1,4.114,13.6,2.6,Convert repeat bank-slip users to faster instant-approval payment flows
+3,Voucher-Driven Buyers,Voucher Buyers,3.8,91.29,434.04,21.0,1,4.080,14.6,4.9,Separate service-recovery credits from promo vouchers; require >= R$150 basket
+4,High-Value Installment Buyers,High-Value Installments,27.9,206.86,574.90,13.0,5,4.010,16.8,5.6,Priority VIP logistics & proactive tracking to reduce 16.8% dissatisfaction on top spenders

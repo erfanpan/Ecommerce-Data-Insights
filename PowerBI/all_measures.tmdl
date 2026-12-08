@@ -1,0 +1,373 @@
+createOrReplace
+
+	ref table _Measures
+
+		measure 'Total Orders' = DISTINCTCOUNT(Fact_Orders[order_id])
+			formatString: #,##0
+			displayFolder: 01_Executive
+
+		measure 'Delivered Orders' =
+				CALCULATE(
+					[Total Orders],
+					Fact_Orders[order_status] = "delivered"
+				)
+			formatString: #,##0
+			displayFolder: 01_Executive
+
+		measure 'Canceled or Unavailable Orders' =
+				CALCULATE(
+					[Total Orders],
+					Fact_Orders[order_status] IN {"canceled", "unavailable"}
+				)
+			formatString: #,##0
+			displayFolder: 01_Executive
+
+		measure 'Cancellation Rate (%)' = DIVIDE([Canceled or Unavailable Orders], [Total Orders], 0)
+			formatString: 0.00%
+			displayFolder: 01_Executive
+
+		measure 'Item Revenue (BRL)' = SUM(Fact_Order_Items[price])
+			formatString: "R$ "#,##0.00
+			displayFolder: 01_Executive
+
+		measure 'Total Freight (BRL)' = SUM(Fact_Order_Items[freight_value])
+			formatString: "R$ "#,##0.00
+			displayFolder: 01_Executive
+
+		measure 'Total GMV (BRL)' = [Item Revenue (BRL)] + [Total Freight (BRL)]
+			formatString: "R$ "#,##0.00
+			displayFolder: 01_Executive
+
+		measure 'Avg Order Value (BRL)' = DIVIDE([Total GMV (BRL)], DISTINCTCOUNT(Fact_Order_Items[order_id]), 0)
+			formatString: "R$ "#,##0.00
+			displayFolder: 01_Executive
+
+		measure 'Freight Share of GMV (%)' = DIVIDE([Total Freight (BRL)], [Total GMV (BRL)], 0)
+			formatString: 0.00%
+			displayFolder: 01_Executive
+
+		measure 'Unique Customers' = DISTINCTCOUNT(Dim_Customers[customer_unique_id])
+			formatString: #,##0
+			displayFolder: 01_Executive
+
+		measure 'Repeat Buyers' =
+				VAR CustomerOrderCounts =
+					SUMMARIZE(
+						Dim_Customers,
+						Dim_Customers[customer_unique_id],
+						"OrdCnt", DISTINCTCOUNT(Fact_Orders[order_id])
+					)
+				RETURN
+				COUNTROWS(FILTER(CustomerOrderCounts, [OrdCnt] > 1))
+			formatString: #,##0
+			displayFolder: 01_Executive
+
+		measure 'Repeat Buyer Rate (%)' = DIVIDE([Repeat Buyers], [Unique Customers], 0)
+			formatString: 0.00%
+			displayFolder: 01_Executive
+
+		measure 'MoM GMV Growth (%)' =
+				VAR CurrentGMV = [Total GMV (BRL)]
+				VAR PrevMonthGMV =
+					CALCULATE(
+						[Total GMV (BRL)],
+						DATEADD(Dim_Date[Date], -1, MONTH)
+					)
+				RETURN
+				DIVIDE(CurrentGMV - PrevMonthGMV, PrevMonthGMV)
+			formatString: 0.00%
+			displayFolder: 01_Executive
+
+		measure 'Total Payment Value (BRL)' = SUM(Fact_Order_Payments[payment_value])
+			formatString: "R$ "#,##0.00
+			displayFolder: 02_Commercial_Payments
+
+		measure 'Voucher Payment (BRL)' =
+				CALCULATE(
+					[Total Payment Value (BRL)],
+					Fact_Order_Payments[payment_type] = "voucher"
+				)
+			formatString: "R$ "#,##0.00
+			displayFolder: 02_Commercial_Payments
+
+		measure 'Net Non-Voucher Payment (BRL)' =
+				CALCULATE(
+					[Total Payment Value (BRL)],
+					Fact_Order_Payments[payment_type] <> "voucher"
+				)
+			formatString: "R$ "#,##0.00
+			displayFolder: 02_Commercial_Payments
+
+		measure 'Voucher Orders' =
+				CALCULATE(
+					DISTINCTCOUNT(Fact_Order_Payments[order_id]),
+					Fact_Order_Payments[payment_type] = "voucher"
+				)
+			formatString: #,##0
+			displayFolder: 02_Commercial_Payments
+
+		measure 'Voucher Order Share (%)' = DIVIDE([Voucher Orders], [Total Orders], 0)
+			formatString: 0.00%
+			displayFolder: 02_Commercial_Payments
+
+		measure 'Avg GMV - Voucher Orders (BRL)' =
+				VAR VoucherOrderIds =
+					CALCULATETABLE(
+						VALUES(Fact_Order_Payments[order_id]),
+						Fact_Order_Payments[payment_type] = "voucher"
+					)
+				RETURN
+				CALCULATE(
+					[Avg Order Value (BRL)],
+					TREATAS(VoucherOrderIds, Fact_Orders[order_id])
+				)
+			formatString: "R$ "#,##0.00
+			displayFolder: 02_Commercial_Payments
+
+		measure 'Avg GMV - Non-Voucher Orders (BRL)' =
+				VAR VoucherOrderIds =
+					CALCULATETABLE(
+						VALUES(Fact_Order_Payments[order_id]),
+						Fact_Order_Payments[payment_type] = "voucher"
+					)
+				VAR NonVoucherOrderIds =
+					EXCEPT(VALUES(Fact_Orders[order_id]), VoucherOrderIds)
+				RETURN
+				CALCULATE(
+					[Avg Order Value (BRL)],
+					TREATAS(NonVoucherOrderIds, Fact_Orders[order_id])
+				)
+			formatString: "R$ "#,##0.00
+			displayFolder: 02_Commercial_Payments
+
+		measure 'Avg Installments (Credit Card)' =
+				CALCULATE(
+					AVERAGE(Fact_Order_Payments[installments]),
+					Fact_Order_Payments[payment_type] = "credit_card"
+				)
+			formatString: 0.00
+			displayFolder: 02_Commercial_Payments
+
+		measure 'Delivered With Valid Dates' =
+				CALCULATE(
+					[Total Orders],
+					Fact_Orders[order_status] = "delivered",
+					NOT(ISBLANK(Fact_Orders[delivered_customer_date])),
+					NOT(ISBLANK(Fact_Orders[estimated_delivery_date]))
+				)
+			formatString: #,##0
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Late Deliveries' =
+				CALCULATE(
+					[Delivered With Valid Dates],
+					Fact_Orders[is_late] = TRUE()
+				)
+			formatString: #,##0
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Late Delivery Rate (%)' = DIVIDE([Late Deliveries], [Delivered With Valid Dates], 0)
+			formatString: 0.00%
+			displayFolder: 03_Logistics_SLA
+
+		measure 'On-Time Delivery Rate (%)' = 1 - [Late Delivery Rate (%)]
+			formatString: 0.00%
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Avg Actual Delivery Days' =
+				CALCULATE(
+					AVERAGE(Fact_Orders[actual_delivery_days]),
+					Fact_Orders[order_status] = "delivered"
+				)
+			formatString: 0.00
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Median Actual Delivery Days' =
+				CALCULATE(
+					MEDIAN(Fact_Orders[actual_delivery_days]),
+					Fact_Orders[order_status] = "delivered"
+				)
+			formatString: 0.00
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Avg Estimated Lead Days' =
+				CALCULATE(
+					AVERAGE(Fact_Orders[estimated_lead_days]),
+					Fact_Orders[order_status] = "delivered"
+				)
+			formatString: 0.00
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Avg Delay Days (Late Orders Only)' =
+				CALCULATE(
+					AVERAGE(Fact_Orders[delay_days]),
+					Fact_Orders[order_status] = "delivered",
+					Fact_Orders[is_late] = TRUE()
+				)
+			formatString: 0.00
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Avg Seller Dispatch Days' =
+				CALCULATE(
+					AVERAGE(Fact_Orders[seller_dispatch_days]),
+					Fact_Orders[seller_dispatch_days] >= 0
+				)
+			formatString: 0.00
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Avg Carrier Transit Days' =
+				CALCULATE(
+					AVERAGE(Fact_Orders[carrier_transit_days]),
+					Fact_Orders[carrier_transit_days] >= 0
+				)
+			formatString: 0.00
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Avg Freight per Item (BRL)' = AVERAGE(Fact_Order_Items[freight_value])
+			formatString: "R$ "#,##0.00
+			displayFolder: 03_Logistics_SLA
+
+		measure 'Total Reviews' =
+				IF(
+					ISFILTERED(Dim_Sellers) || ISFILTERED(Dim_Products),
+					CALCULATE(
+						COUNTROWS(Dim_Order_Reviews),
+						CROSSFILTER(Fact_Order_Items[order_id], Fact_Orders[order_id], Both)
+					),
+					COUNTROWS(Dim_Order_Reviews)
+				)
+			formatString: #,##0
+			displayFolder: 04_Reviews_CX
+
+		measure 'Avg Review Score' =
+				IF(
+					ISFILTERED(Dim_Sellers) || ISFILTERED(Dim_Products),
+					CALCULATE(
+						AVERAGE(Dim_Order_Reviews[review_score]),
+						CROSSFILTER(Fact_Order_Items[order_id], Fact_Orders[order_id], Both)
+					),
+					AVERAGE(Dim_Order_Reviews[review_score])
+				)
+			formatString: 0.00
+			displayFolder: 04_Reviews_CX
+
+		measure 'Dissatisfied Reviews' =
+				CALCULATE(
+					[Total Reviews],
+					Dim_Order_Reviews[review_score] <= 2
+				)
+			formatString: #,##0
+			displayFolder: 04_Reviews_CX
+
+		measure 'Dissatisfaction Rate (%)' = DIVIDE([Dissatisfied Reviews], [Total Reviews], 0)
+			formatString: 0.00%
+			displayFolder: 04_Reviews_CX
+
+		measure 'Avg Review Score (On-Time)' =
+				CALCULATE(
+					[Avg Review Score],
+					Fact_Orders[order_status] = "delivered",
+					Fact_Orders[is_late] = FALSE()
+				)
+			formatString: 0.00
+			displayFolder: 04_Reviews_CX
+
+		measure 'Avg Review Score (Late)' =
+				CALCULATE(
+					[Avg Review Score],
+					Fact_Orders[order_status] = "delivered",
+					Fact_Orders[is_late] = TRUE()
+				)
+			formatString: 0.00
+			displayFolder: 04_Reviews_CX
+
+		measure 'Review Score Drop on Late Delivery' = [Avg Review Score (Late)] - [Avg Review Score (On-Time)]
+			formatString: +0.00;-0.00;0.00
+			displayFolder: 04_Reviews_CX
+
+		measure 'Reviews With Written Text (%)' =
+				DIVIDE(
+					CALCULATE([Total Reviews], Dim_Order_Reviews[has_review_text] = TRUE()),
+					[Total Reviews],
+					0
+				)
+			formatString: 0.00%
+			displayFolder: 04_Reviews_CX
+
+		measure 'Total MQLs' = DISTINCTCOUNT(Dim_Marketing_Leads[mql_id])
+			formatString: #,##0
+			displayFolder: 05_Seller_Funnel
+
+		measure 'Closed Deals' = DISTINCTCOUNT(Fact_Closed_Deals[mql_id])
+			formatString: #,##0
+			displayFolder: 05_Seller_Funnel
+
+		measure 'Funnel Conversion Rate (%)' = DIVIDE([Closed Deals], [Total MQLs], 0)
+			formatString: 0.00%
+			displayFolder: 05_Seller_Funnel
+
+		measure 'Active Funnel Sellers' =
+				CALCULATE(
+					DISTINCTCOUNT(Fact_Order_Items[seller_id]),
+					Dim_Sellers[is_funnel_acquired_seller] = TRUE()
+				)
+			formatString: #,##0
+			displayFolder: 05_Seller_Funnel
+
+		measure 'Dissatisfaction Rate - Funnel Sellers (%)' =
+				CALCULATE(
+					[Dissatisfaction Rate (%)],
+					Dim_Sellers[is_funnel_acquired_seller] = TRUE()
+				)
+			formatString: 0.00%
+			displayFolder: 05_Seller_Funnel
+
+		measure 'Dissatisfaction Rate - Other Sellers (%)' =
+				CALCULATE(
+					[Dissatisfaction Rate (%)],
+					Dim_Sellers[is_funnel_acquired_seller] = FALSE()
+				)
+			formatString: 0.00%
+			displayFolder: 05_Seller_Funnel
+
+		measure 'State Population (Selected Year)' = SUM(Dim_State_SocioEconomic[population])
+			formatString: #,##0
+			displayFolder: 06_Macro_SocioEconomic
+
+		measure 'Orders per 100k Residents' = DIVIDE([Total Orders] * 100000, [State Population (Selected Year)], 0)
+			formatString: #,##0.00
+			displayFolder: 06_Macro_SocioEconomic
+
+		measure 'GMV per Capita (BRL)' = DIVIDE([Total GMV (BRL)], [State Population (Selected Year)], 0)
+			formatString: "R$ "#,##0.00
+			displayFolder: 06_Macro_SocioEconomic
+
+		measure 'Avg State GDP per Capita (BRL)' = AVERAGE(Dim_State_SocioEconomic[gdp_per_capita_brl])
+			formatString: "R$ "#,##0.00
+			displayFolder: 06_Macro_SocioEconomic
+
+		measure 'Avg State Internet Usage (%)' = AVERAGE(Dim_State_SocioEconomic[internet_usage_pct])
+			formatString: 0.00
+			displayFolder: 06_Macro_SocioEconomic
+
+		measure 'Avg State IDHM (2010)' = AVERAGE(Dim_State_SocioEconomic[idhm_2010])
+			formatString: 0.000
+			displayFolder: 06_Macro_SocioEconomic
+
+		measure 'Late Rate Status Color' =
+				SWITCH(
+					TRUE(),
+					[Late Delivery Rate (%)] >= 0.12, "#E85D75",
+					[Late Delivery Rate (%)] >= 0.08, "#F59E0B",
+					"#00A88F"
+				)
+			displayFolder: 07_Formatting
+
+		measure 'Dissatisfaction Status Color' =
+				SWITCH(
+					TRUE(),
+					[Dissatisfaction Rate (%)] >= 0.16, "#E85D75",
+					[Dissatisfaction Rate (%)] >= 0.12, "#F59E0B",
+					"#00A88F"
+				)
+			displayFolder: 07_Formatting
